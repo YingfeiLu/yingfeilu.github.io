@@ -11,26 +11,10 @@
     {% assign navigation = site.data.settings.menu %}
   {% endif %}
   <div class="site-header__inner">
-    <div class="site-branding">
-      <a href="{{ home_url | relative_url }}" class="site-brand" aria-label="{{ labels.home_label }}">
-        <span class="site-brand__name">{{ site.title }}</span>
-        <span class="site-brand__chinese chinese-text" lang="zh">{{ site.chintitle }}</span>
-      </a>
-      <div class="locale-switcher" aria-label="{{ labels.language_selector }}">
-        {% if is_zh %}
-          {% if page.translation_url %}<a class="locale-switcher__link" href="{{ page.translation_url | relative_url }}" lang="en">English</a>{% endif %}
-          <a class="locale-switcher__link is-active" href="{{ page.url | relative_url }}" lang="zh" aria-current="page">中文</a>
-        {% else %}
-          <a class="locale-switcher__link is-active" href="{{ page.url | relative_url }}" lang="en" aria-current="page">English</a>
-          {% if page.translation_url %}<a class="locale-switcher__link" href="{{ page.translation_url | relative_url }}" lang="zh">中文</a>{% endif %}
-        {% endif %}
-      </div>
-    </div>
-
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
-      <span class="menu-toggle__label">{{ labels.menu }}</span>
-      <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span></span>
-    </button>
+    <a href="{{ home_url | relative_url }}" class="site-brand" aria-label="{{ labels.home_label }}">
+      <span class="site-brand__name">{{ site.title }}</span>
+      <span class="site-brand__chinese" lang="zh">{{ site.chintitle }}</span>
+    </a>
 
     <nav class="site-nav" id="site-navigation" aria-label="{{ labels.primary_navigation }}">
       {% for item in navigation %}
@@ -40,5 +24,20 @@
            href="{{ item.url | relative_url }}">{{ item.name }}</a>
       {% endfor %}
     </nav>
+
+    <nav class="locale-switcher" aria-label="{{ labels.language_selector }}">
+      {% if is_zh %}
+        {% if page.translation_url %}<a class="locale-switcher__link" href="{{ page.translation_url | relative_url }}" lang="en">English</a>{% endif %}
+        <a class="locale-switcher__link is-active" href="{{ page.url | relative_url }}" lang="zh" aria-current="page">中文</a>
+      {% else %}
+        <a class="locale-switcher__link is-active" href="{{ page.url | relative_url }}" lang="en" aria-current="page">English</a>
+        {% if page.translation_url %}<a class="locale-switcher__link" href="{{ page.translation_url | relative_url }}" lang="zh">中文</a>{% endif %}
+      {% endif %}
+    </nav>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
+      <span class="menu-toggle__label">{{ labels.menu }}</span>
+      <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span></span>
+    </button>
   </div>
 </header>

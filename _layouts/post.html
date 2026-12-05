@@ -2,15 +2,20 @@
 layout: default
 ---
 
+{% assign locale = page.lang | default: site.lang %}
+{% assign labels = site.data.i18n[locale] %}
 <article>
   <header class="page-header">
-    <div class="post-meta">
-      <time datetime="{{ page.date | date_to_xmlschema }}">{% if page.lang == 'zh' %}{{ page.date | date: "%Y年%-m月%-d日" }}{% else %}{{ page.date | date: "%B %-d, %Y" }}{% endif %}</time>
-    </div>
+    <p class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{% if locale == 'zh' %}{{ page.date | date: "%Y年%-m月%-d日" }}{% else %}{{ page.date | date: "%B %-d, %Y" }}{% endif %}</time>
+    </p>
     <h1>{{ page.title }}</h1>
     <div class="page-header__rule" aria-hidden="true"></div>
   </header>
   <div class="post-body">
     {{ content }}
   </div>
+  <footer class="post-footer">
+    <a href="{% if locale == 'zh' %}{{ '/zh/#updates' | relative_url }}{% else %}{{ '/#updates' | relative_url }}{% endif %}"><span aria-hidden="true">←</span> {{ labels.back_to_updates }}</a>
+  </footer>
 </article>

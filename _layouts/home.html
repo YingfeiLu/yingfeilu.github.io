@@ -2,50 +2,67 @@
 layout: default
 ---
 
-<section class="home-hero" aria-labelledby="home-title">
-  <div class="home-hero__copy">
-    <p class="eyebrow">Linguist · Morphologist · Researcher · Academic Tutor · Liaison Interpreter</p>
-    <h1 id="home-title">Yingfei Lu <span class="home-hero__chinese chinese-text" lang="zh">{{ site.chintitle }}</span></h1>
-    <p class="home-hero__lead">{{ page.hero_lead }}</p>
-    <p class="home-hero__affiliation">{{ page.hero_affiliation }}</p>
-    <div class="button-row">
-      <a class="button" href="{{ '/cv' | relative_url }}">View my CV</a>
-      <a class="button button--secondary" href="{{ '/contact' | relative_url }}">Get in touch</a>
-    </div>
-  </div>
-  <div class="home-hero__portrait">
+{% assign labels = site.data.i18n.en %}
+<section class="hero" aria-labelledby="home-title">
+  <div class="hero__portrait">
     <img
       src="{{ '/assets/img/home-640.jpg' | relative_url }}"
       srcset="{{ '/assets/img/home-640.jpg' | relative_url }} 640w, {{ '/assets/img/home-960.jpg' | relative_url }} 960w"
-      sizes="(max-width: 760px) calc(100vw - 2rem), (max-width: 1180px) 36vw, 432px"
+      sizes="270px"
       alt="Portrait of Yingfei Lu"
       width="1536"
       height="2048"
       fetchpriority="high">
   </div>
+  <p class="eyebrow hero__roles">Linguist · Morphologist · Researcher · Academic Tutor · Liaison Interpreter</p>
+  <h1 id="home-title">Yingfei Lu <span class="hero__chinese" lang="zh">{{ site.chintitle }}</span></h1>
+  <p class="hero__lead">{{ page.hero_lead }}</p>
+  <p class="hero__affiliation">{{ page.hero_affiliation }}</p>
+  <p class="hero__links">
+    <a href="{{ '/cv' | relative_url }}">View my CV</a>
+    <a href="{{ '/contact' | relative_url }}">Get in touch</a>
+  </p>
 </section>
 
-<section class="home-section home-section--about" aria-labelledby="about-heading">
-  <div class="section-heading">
-    <h2 id="about-heading">A little about me</h2>
-    <p>Languages, places, music, and the experiences that shape how I approach research.</p>
-  </div>
-  {{ content }}
-</section>
+<div class="divider" aria-hidden="true"></div>
 
-{% include publications.html %}
+<div class="home-body">
+  <section class="home-section" aria-labelledby="about-heading">
+    <h2 class="section-label" id="about-heading">{{ labels.about_heading }}</h2>
+    {{ content }}
+  </section>
 
-<section class="home-section home-section--updates" aria-labelledby="updates-heading">
-  <div class="section-heading">
-    <h2 id="updates-heading">Recent updates</h2>
-    <p>Conferences, presentations, fellowships, and milestones from my doctoral journey.</p>
-  </div>
-  <div class="updates-grid">
-    {% for post in site.posts %}
-      <a class="update-card" href="{{ post.url | relative_url }}">
-        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>
-        <h3>{{ post.title }}</h3>
-      </a>
-    {% endfor %}
-  </div>
-</section>
+  {% include publications.html %}
+
+  <section class="home-section" id="updates" aria-labelledby="updates-heading">
+    <h2 class="section-label" id="updates-heading">{{ labels.updates_heading }}</h2>
+    <ul class="entry-list">
+      {% for post in site.posts limit: 5 %}
+        <li class="entry-list__item">
+          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %Y" }}</time>
+        </li>
+      {% endfor %}
+    </ul>
+    {% if site.posts.size > 5 %}
+    <details class="more-updates">
+      <summary>{{ labels.earlier_updates }}</summary>
+      <ul class="entry-list">
+        {% for post in site.posts offset: 5 %}
+          <li class="entry-list__item">
+            <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %Y" }}</time>
+          </li>
+        {% endfor %}
+      </ul>
+    </details>
+    {% endif %}
+  </section>
+
+  <section class="motto" aria-label="{{ labels.motto_label }}">
+    <span class="seal" lang="zh" aria-hidden="true">陆</span>
+    <p class="motto__latin" lang="la">Per aspera ad astra</p>
+    <p class="motto__zh" lang="zh">彼此苦旅，以觅繁星</p>
+    <p class="motto__note">{{ page.motto_note }}</p>
+  </section>
+</div>
