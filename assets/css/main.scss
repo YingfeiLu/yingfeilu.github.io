@@ -3,7 +3,7 @@ sitemap: false
 ---
 
 /* Paper & ink: a quiet, single-column editorial look.
-   Cream paper, warm ink, hairline rules and one rust accent (the 陆 seal). */
+   Cream paper, warm ink, hairline rules, one rust accent and an indigo 陆 seal. */
 
 :root {
   color-scheme: light dark;
@@ -15,6 +15,7 @@ sitemap: false
   --rule-strong: #c9c2b4;
   --accent: #a8432f;
   --on-accent: #f6f3ec;
+  --seal: #3e5571;
   --font-serif: "EB Garamond", "Noto Serif SC", "Iowan Old Style", "Songti SC", Georgia, serif;
   --font-cjk: "EB Garamond", "Noto Serif SC", "Songti SC", "STSong", serif;
   --measure: 38.75rem;
@@ -36,6 +37,7 @@ sitemap: false
     --rule-strong: #4f4a41;
     --accent: #db8b6d;
     --on-accent: #1b1a17;
+    --seal: #9fb4cc;
   }
 }
 
@@ -678,8 +680,8 @@ strong {
   margin-bottom: 1.5rem;
   display: grid;
   place-items: center;
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--seal);
+  color: var(--paper);
   border-radius: 3px;
   font-family: var(--font-cjk);
   font-size: 1.1rem;
